@@ -181,8 +181,8 @@ describe('Todo Object', () => {
                 "Who Let The Dogs Out?",
                 "Oh my dog!",
                 "2026-11-23 11:38AM",
-                23.1
-            )).toThrow(/threshold/)
+                2.1
+            )).toThrow(/not an integer/)
         })
     })
 

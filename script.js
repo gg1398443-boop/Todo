@@ -119,6 +119,14 @@ function createTodo(title, description, dueDate, priority) {
                     return this
                 }
             }
+            this.integer = () => {
+                if (Number.isInteger(this.param)) {
+                    return this
+                }
+                else {
+                    throw TypeError(`value (${this.param}) is not an integer.`)
+                }
+            }
             this.above = (threshold) => {
                 if (this.param > threshold) {
                     return this
@@ -139,8 +147,6 @@ function createTodo(title, description, dueDate, priority) {
                 return this.param
             }
         }
-
-        // Object.assign(Validate.prototype, validatorPrototype);
 
         const filtered_title = (() => {
             const validator = new Validate(title)
@@ -175,20 +181,66 @@ function createTodo(title, description, dueDate, priority) {
 
             return validator
                 .number()
+                .integer()
                 .above(0)
                 .bellow(4)
                 .result()
         })()
 
         return {
-            title,
+            title: filtered_title,
+            description: filtered_description,
+            dueDate: filtered_dueDate,
+            priority: filtered_priority
         }
     })()
 
-    const filtered_title = filtered.title
+    const display = () => {
+        // body (temporary)
+        const body = document.body
 
-    let collapsedState = false;
-    let value = (() => {
+        const wrapper = document.createElement("div");
+
+        // main content div
+        const main = document.createElement("div");
+
+        const title_paragraph = document.createElement("span");
+        title_paragraph.textContent = title;
+
+        main.appendChild(title_paragraph);
+
+
+        const divisor_div = document.createElement("span");
+        divisor_div.textContent = " - ";
+
+        main.appendChild(divisor_div);
+
+
+        const dueDate_div = document.createElement("div");
+        dueDate_div.textContent = dueDate;
+
+        main.appendChild(dueDate_div);
+
+
+        const priority_div = document.createElement("div");
+        priority_div.textContent = priority;
+
+        main.appendChild(priority_div);
+
+        wrapper.appendChild(main);
+
+        // description div / paragraph
+
+        const description_paragraph = document.createElement("p")
+        description_paragraph.textContent = description
+
+        wrapper.appendChild(description_paragraph)
+
+
+        body.appendChild(wrapper)
+    }
+
+    const toggable = () => {
         let value = false
 
         const get = () => {
@@ -203,14 +255,29 @@ function createTodo(title, description, dueDate, priority) {
             get,
             toggle
         }
-    })();
+    }
+
+    let collapsedState = toggable();
+    let value = toggable();
 
     return {
+        display,
         value
     }
 }
 
+/* 
 module.exports = {
     createTodo,
     stringToDate
 }
+ */
+
+const todo = createTodo(
+    "Walk the Dogs",
+    "The dogs are too excited go walk them out",
+    "2026-11-23 11:38AM",
+    1
+)
+
+todo.display()
