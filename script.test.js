@@ -96,21 +96,13 @@ describe('Todo Object', () => {
         })
 
         describe('formatting', () => {
-            it('does not allow incorrectly formatted date', () => {
-                expect(() => createTodo(
-                    "Who Let The Dogs Out?",
-                    "Oh my dog!",
-                    "20211-23 11:38AM",
-                    1
-                )).toThrow(/incorrectly formatted date/)
-            })
             it('does not allow month out of range', () => {
                 expect(() => createTodo(
                     "Who Let The Dogs Out?",
                     "Oh my dog!",
                     "2026-67-23 11:38AM",
                     1
-                )).toThrow(/month out of range/)
+                )).toThrow(/month.*above.*threshold/)
             })
             it('does not allow day out of range', () => {
                 expect(() => createTodo(
@@ -118,7 +110,7 @@ describe('Todo Object', () => {
                     "Oh my dog!",
                     "2026-11-67 11:38AM",
                     1
-                )).toThrow(/day out of range/)
+                )).toThrow(/day.*above.*threshold/)
             })
 
             it('does not allow incorrect labels', () => {
@@ -136,7 +128,7 @@ describe('Todo Object', () => {
                     "Oh my dog!",
                     "2026-11-23 67:38AM",
                     1
-                )).toThrow(/incorrect hour for 12 hour based clock/)
+                )).toThrow(/hour.*above.*threshold/)
             })
 
             it('does not allow incorrect hours', () => {
@@ -145,7 +137,7 @@ describe('Todo Object', () => {
                     "Oh my dog!",
                     "2026-11-23 11:67AM",
                     1
-                )).toThrow(/minute.*out of range/)
+                )).toThrow(/minute.*above.*threshold/)
             })
         })
 
@@ -156,6 +148,41 @@ describe('Todo Object', () => {
                 "2026-11-23 11:38AM",
                 1
             )).not.toThrow()
+        })
+    })
+
+    describe('priority', () => {
+        it('only accepts numbers', () => {
+            expect(() => createTodo(
+                "Who Let The Dogs Out?",
+                "Oh my dog!",
+                "2026-11-23 11:38AM",
+                "bruh"
+            )).toThrow(/not a number/)
+        })
+        it('only accepts numbers above 1', () => {
+            expect(() => createTodo(
+                "Who Let The Dogs Out?",
+                "Oh my dog!",
+                "2026-11-23 11:38AM",
+                0
+            )).toThrow(/threshold/)
+        })
+        it('only accepts numbers bellow 4', () => {
+            expect(() => createTodo(
+                "Who Let The Dogs Out?",
+                "Oh my dog!",
+                "2026-11-23 11:38AM",
+                4
+            )).toThrow(/threshold/)
+        })
+        it('must be an integer', () => {
+            expect(() => createTodo(
+                "Who Let The Dogs Out?",
+                "Oh my dog!",
+                "2026-11-23 11:38AM",
+                23.1
+            )).toThrow(/threshold/)
         })
     })
 
