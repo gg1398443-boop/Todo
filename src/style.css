@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Micro+5&display=swap');
+
+body {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 1em;
+
+    margin: 0px;
+}
+
+#wrapper {
+    margin: 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+}
+
+#main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+#title-div {
+    display: flex;
+}
+
+#title_wrapper {
+    overflow: hidden;
+}
+
+#title {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+    align-self: flex-start;
+
+    width: 50vw;
+}
+
+#title::after {
+    position: absolute;
+    right: 0px;
+    content: "\2026";
+
+    width: 150px;
+
+    color: transparent;
+    background: linear-gradient(90deg, transparent, white);
+}
+
+#infoWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: stretch;
+}
+
+#dueDate,
+#priority {
+    font-family: "Micro 5";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 600;
+
+    padding: 0.25em 0.45em 0.25em 0.45em;
+
+    min-width: fit-content;
+}
+
+#priority {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#dueDate {
+    background-color: red;
+    color: white;
+}
+
+.red {
+    background-color: rgb(220, 0, 0);
+    color: white;
+}
+
+.yellow {
+    background-color: rgb(231, 219, 0);
+}
+
+.green {
+    background-color: rgb(40, 220, 0);
+}
+
+#description {
+    color: rgb(10, 10, 10);
+    font-size: 0.75em;
+}
+
+.hidden {
+    display: none;
+}
