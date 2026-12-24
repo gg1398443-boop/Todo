@@ -1,16 +1,21 @@
 const adder = (list) => ({
-    add: (object) => { list.push(object) }
+    add: (object) => {
+        list.push(object)
+        return (list.length - 1)
+    }
 })
 
 const remover = (list) => ({
-    remove: (id) => { list = list.filter((object) => object.id = id) }
+    remove: (target_index) => {
+        list.splice(target_index, -1)
+    }
 })
 
 const createList = () => {
-    let list = []
+    const list = [];
 
     return Object.assign(
-        {},
+        { list },
         adder(list),
         remover(list),
     )
