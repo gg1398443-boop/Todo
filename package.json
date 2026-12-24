@@ -1,0 +1,16 @@
+{
+  "name": "todo",
+  "version": "1.0.0",
+  "description": "todo list app",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "script.js",
+  "scripts": {
+    "test": "jest",
+    "watch": "jest --watch .* -- --silent=false"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
