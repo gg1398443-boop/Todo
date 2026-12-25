@@ -7,7 +7,7 @@ const adder = (list) => ({
 
 const remover = (list) => ({
     remove: (target_index) => {
-        list.splice(target_index, -1)
+        list.splice(target_index, 1)
     }
 })
 
