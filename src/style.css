@@ -1,6 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Micro+5&display=swap');
 
+* {
+    --background-000: #000;
+    --background-200: #222;
+
+    --accent-000: #3D0000;
+    --accent-250: #950101;
+    --accent-500: #FF0000;
+
+    --text-500: white;
+    --text-200: #e1e1e1;
+}
+
 body {
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
@@ -8,6 +20,139 @@ body {
     font-size: 1em;
 
     margin: 0px;
+}
+
+/* do some javascript for collapsable menu */
+
+menu > button, main button {
+    background-color: transparent;
+
+    padding: 5px;
+    border-radius: 25%;
+
+    width: 30px;
+    height: 30px;
+
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    position: relative;
+
+    border-width: 0px;
+
+    transition: background-color 0.5s, opacity 0.5s;
+
+    img {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+menu > button:hover, main button:hover {
+    background-color: var(--background-200);
+}
+
+menu {
+    background-color: var(--background-000);
+
+    height: 100vh;
+
+    margin: 0px;
+
+    border-width: 0px 1px 0px 0px;
+    border-style: solid;
+    border-color: var(--background-200);
+
+    position: relative;
+
+    button {
+        position: absolute;
+        right: -80px;
+
+        transition: background-color 0.5s, right 0.4s;
+    }
+}
+
+main {
+    background-color: var(--background-000);
+
+    height: 100vh;
+    
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+
+    margin: 0px;
+
+    #toggle {
+        width: 100%;
+
+        border-width: 0px 0px 1px 0px;
+        border-style: solid;
+        border-color: var(--background-200);
+
+        display: flex;
+        align-items: center;
+        justify-content: start;
+
+        padding-left: 50px;
+        padding-right: 50px;
+
+        button {
+            transform: translate(0px);
+        }
+    }
+
+    #content {
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+
+        padding-top: 50px;
+        padding-left: 50px;
+        padding-right: 50px;
+
+        flex: 1;
+        flex-shrink: 0;
+
+        color: var(--text-500);
+    }
+}
+
+@media screen and (min-width: 800px) {
+    body {
+        display: flex;
+    }
+
+    menu {
+        width: 200px;
+    }
+    menu > button {
+        opacity: 0%;
+    }
+    main button {
+        opacity: 100%;
+    }
+}
+@media screen and (max-width: 800px) {
+    menu {
+        position: absolute;
+        width: 200px;
+
+        transition: left 1s;
+
+        background-color: var(--background-000);
+
+        z-index: 10;
+    }
+    menu > button {
+        opacity: 100%;
+        right: -50px;
+    }
 }
 
 #wrapper {
@@ -108,4 +253,11 @@ body {
 
 .hidden {
     display: none;
+}
+
+.hidden-menu {
+    position: absolute;
+
+    display: none;
+    opacity: 0%;
 }
