@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Micro+5&display=swap');
 
+/* MAIN SHIT */
+
 * {
     --background-000: #000;
     --background-200: #222;
@@ -55,11 +57,18 @@ menu > button:hover, main button:hover {
 }
 
 menu {
+    width: 200px;
+    padding-inline-start: 0px;
     padding-top: 50px;
+    padding-left: 50px;
 
     background-color: var(--background-000);
 
-    height: 100vh;
+    height: calc(100vh - 50px);
+    overflow-y:auto; overflow-x:hidden;
+
+    position: sticky;
+    top: 0px;
 
     margin: 0px;
 
@@ -81,13 +90,14 @@ main {
     background-color: var(--background-000);
 
     height: 100vh;
+
+    overflow-y: auto; overflow-x: hidden;
     
     flex: 1;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: start;
 
     margin: 0px;
 
@@ -133,10 +143,6 @@ main {
     body {
         display: flex;
     }
-
-    menu {
-        width: 200px;
-    }
     menu > button {
         opacity: 0%;
     }
@@ -158,5 +164,138 @@ main {
     menu > button {
         opacity: 100%;
         right: -50px;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+/* TODO */
+
+#wrapper {
+    margin: 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+}
+
+#main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+#title-div {
+    display: flex;
+}
+
+#title_wrapper {
+    overflow: hidden;
+}
+
+#title {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+    align-self: flex-start;
+
+    width: 50vw;
+}
+
+#title::after {
+    position: absolute;
+    right: 0px;
+    content: "\2026";
+
+    width: 150px;
+
+    color: transparent;
+    background: linear-gradient(90deg, transparent, var(--background-000));
+}
+
+#infoWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: stretch;
+}
+
+#dueDate,
+#priority {
+    font-family: "Micro 5";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 600;
+
+    padding: 0.25em 0.45em 0.25em 0.45em;
+
+    min-width: fit-content;
+}
+
+#priority {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#dueDate {
+    background-color: red;
+    color: white;
+}
+
+.red {
+    background-color: rgb(220, 0, 0);
+    color: white;
+}
+
+.yellow {
+    background-color: rgb(231, 219, 0);
+}
+
+.green {
+    background-color: rgb(40, 220, 0);
+}
+
+#description {
+    color: var(--text-200);
+    font-size: 0.75em;
+}
+
+.hidden {
+    display: none;
+}
+
+.hidden-menu {
+    position: absolute;
+
+    display: none;
+    opacity: 0%;
+}
+
+#create {
+    z-index: 99;
+
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+
+    width: auto;
+
+    transform: translateX(-50%);
+
+    color: white;
+
+    button {
+        width: auto;
+
+        color: white;
     }
 }

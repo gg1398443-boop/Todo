@@ -118,7 +118,7 @@ export default function Validate(param) {
         }
     }
     this.integer = () => {
-        if (Number.isInteger(this.param)) {
+        if (Number.isInteger(parseInt(this.param))) {
             return this
         }
         else {

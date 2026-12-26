@@ -2,24 +2,26 @@ import { adder, remover } from "./utility.js"
 
 const createProject = (title) => {
     const list = [];
+
+    const show = () => {
+        const content = document.querySelector("#content")
+        
+        content.innerHTML = "";
+
+        const title_tag = document.createElement("h1")
+        title_tag.textContent = title
+
+        content.appendChild(title_tag)
+
+        list.forEach((element, index) => {
+            element.display(content, index)
+        });
+    }
+
     const display = (default_project = false) => {
         const menu = document.querySelector("menu")
-        const content = document.querySelector("#content")
         const project_div = document.createElement("div")
         project_div.textContent = title
-
-        const show = () => {
-            content.innerHTML = "";
-
-            const title_tag = document.createElement("h1")
-            title_tag.textContent = title
-
-            content.appendChild(title_tag)
-
-            list.forEach((element, index) => {
-                element.display(content)
-            });
-        }
 
         if (default_project) {
             show()
@@ -31,7 +33,7 @@ const createProject = (title) => {
     }
 
     return Object.assign(
-        { list, display, title },
+        { list, display, show, title },
         adder(list),
         remover(list),
     )

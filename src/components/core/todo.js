@@ -2,6 +2,21 @@ import './todo.css';
 
 import Validate, { stringToDate } from "./validate.js"
 
+function convertingdate(datetime) {
+  let [date, time] = datetime.split("T")
+  let [hour, minute] = time.split(":")
+  
+  let label;
+  if (hour > 12) {
+    label = "PM"
+    hour = hour - 12
+  }
+  else {
+    label = "AM"
+  }
+  return [ date, [ hour, minute ].join(":").concat(label) ].join(" ")
+}
+
 export default function createTodo(title, description, dueDate, priority) {
     const filtered = (() => {
         const filtered_title = (() => {
@@ -23,7 +38,7 @@ export default function createTodo(title, description, dueDate, priority) {
         })()
 
         const filtered_dueDate = stringToDate((() => {
-            const validator = new Validate(dueDate)
+            const validator = new Validate(convertingdate(dueDate))
 
             return validator
                 .string()
@@ -57,7 +72,8 @@ export default function createTodo(title, description, dueDate, priority) {
         }
 
         const wrapper = document.createElement("div");
-        wrapper.id = `wrapper-${index}`
+        wrapper.id = `wrapper-${index}`;
+        wrapper.classList.add("todo-div");
 
         // main content div
         const main = document.createElement("div");
