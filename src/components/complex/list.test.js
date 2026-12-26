@@ -1,5 +1,5 @@
 import createList from "./list"
-import createTodo from "./todo"
+import createTodo from "../core/todo"
 
 it("accepts todos in it", () => {
     const list = createList()

@@ -19,6 +19,8 @@ body {
     font-style: normal;
     font-size: 1em;
 
+    color: var(--text-200);
+
     margin: 0px;
 }
 
@@ -53,6 +55,8 @@ menu > button:hover, main button:hover {
 }
 
 menu {
+    padding-top: 50px;
+
     background-color: var(--background-000);
 
     height: 100vh;
@@ -110,6 +114,8 @@ main {
         display: flex;
         flex-direction: column;
 
+        gap: 10px;
+
         align-items: center;
 
         padding-top: 50px;
@@ -153,111 +159,4 @@ main {
         opacity: 100%;
         right: -50px;
     }
-}
-
-#wrapper {
-    margin: 10px;
-
-    display: flex;
-    flex-direction: column;
-
-    position: relative;
-}
-
-#main-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 50px;
-}
-
-#title-div {
-    display: flex;
-}
-
-#title_wrapper {
-    overflow: hidden;
-}
-
-#title {
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    position: relative;
-    align-self: flex-start;
-
-    width: 50vw;
-}
-
-#title::after {
-    position: absolute;
-    right: 0px;
-    content: "\2026";
-
-    width: 150px;
-
-    color: transparent;
-    background: linear-gradient(90deg, transparent, white);
-}
-
-#infoWrapper {
-    display: flex;
-    align-items: center;
-    justify-content: stretch;
-}
-
-#dueDate,
-#priority {
-    font-family: "Micro 5";
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-weight: 600;
-
-    padding: 0.25em 0.45em 0.25em 0.45em;
-
-    min-width: fit-content;
-}
-
-#priority {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#dueDate {
-    background-color: red;
-    color: white;
-}
-
-.red {
-    background-color: rgb(220, 0, 0);
-    color: white;
-}
-
-.yellow {
-    background-color: rgb(231, 219, 0);
-}
-
-.green {
-    background-color: rgb(40, 220, 0);
-}
-
-#description {
-    color: rgb(10, 10, 10);
-    font-size: 0.75em;
-}
-
-.hidden {
-    display: none;
-}
-
-.hidden-menu {
-    position: absolute;
-
-    display: none;
-    opacity: 0%;
 }

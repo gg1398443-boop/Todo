@@ -1,15 +1,9 @@
-const menu = document.querySelector("menu")
-const close_button = document.querySelector("#close-menu");
+import createTodo from "./components/core/todo.js";
+import createNote from "./components/core/note.js";
+import createList from "./components/complex/list.js"
+import createProject from "./components/complex/project.js"
+import './menu_logic.js';
+import './form_logic.js'
 
-console.log(close_button)
-
-close_button.addEventListener("click", (event) => {
-    menu.classList.add("hidden-menu")
-})
-
-
-const toggle_button = document.querySelector("#toggle-menu");
-
-toggle_button.addEventListener("click", (event) => {
-    menu.classList.toggle("hidden-menu")
-})
+const default_project = createProject("Home")
+default_project.display(true)

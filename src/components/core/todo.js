@@ -1,3 +1,5 @@
+import './todo.css';
+
 import Validate, { stringToDate } from "./validate.js"
 
 export default function createTodo(title, description, dueDate, priority) {
@@ -49,12 +51,13 @@ export default function createTodo(title, description, dueDate, priority) {
         }
     })()
 
-    const display = () => {
-        // body (temporary)
-        const body = document.body
+    const display = (content, index) => {
+        if (!content) {
+            throw TypeError("content is undefined in the display function of todo. (perhaps you query selected the element wrong?)")
+        }
 
         const wrapper = document.createElement("div");
-        wrapper.id = "wrapper"
+        wrapper.id = `wrapper-${index}`
 
         // main content div
         const main = document.createElement("div");
@@ -70,7 +73,7 @@ export default function createTodo(title, description, dueDate, priority) {
 
         title_div.addEventListener("click", () => {
             console.log("clicked")
-            const description = document.querySelector("#description")
+            const description = document.querySelector(`#wrapper-${index} > #description`)
             description.classList.toggle("hidden")
         })
 
@@ -140,7 +143,7 @@ export default function createTodo(title, description, dueDate, priority) {
 
         wrapper.appendChild(description_paragraph)
 
-        body.appendChild(wrapper)
+        content.appendChild(wrapper)
     }
 
     const toggable = () => {
@@ -168,10 +171,3 @@ export default function createTodo(title, description, dueDate, priority) {
         value
     }
 }
-
-let todo = createTodo(
-    "1",
-    "123",
-    "2026-11-24 12:04PM",
-    1
-)

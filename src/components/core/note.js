@@ -10,10 +10,14 @@ export default function createNote(content) {
             .result()
     })()
 
-    const display = () => {
+    const display = (content_div) => {
         const note = document.createElement("p")
         note.textContent = content
 
-        document.body.appendChild()
+        content_div.appendChild(note)
+    }
+
+    return {
+        display
     }
 }
