@@ -1,6 +1,6 @@
 import { adder, remover } from "./utility.js"
 
-const createList = () => {
+const createList = (title) => {
     const list = [];
     const display = (project, index) => {
         const list_div = document.createElement("div")
@@ -14,7 +14,7 @@ const createList = () => {
     }
 
     return Object.assign(
-        { list, display },
+        { list, display, title, list: true },
         adder(list),
         remover(list),
     )

@@ -19,6 +19,97 @@
         <div id="content">
         </div>
     </main>
+    <div id="create">
+        <button id="note" command="show-modal" commandfor="new-note">Note</button>
+        <button id="todo" command="show-modal" commandfor="new-todo">Todo</button>
+    </div>
+    <dialog id="new-todo">
+        <form method="dialog">
+            <div class="input-wrapper">
+                <label for="title">Title?</label>
+                <input required name="title" id="title">
+                <span class="error"></span>
+            </div>
+            <div class="input-wrapper">
+                <label for="description">Description:</label>
+                <input required name="description" id="description">
+                <span class="error"></span>
+            </div>
+            <div class="input-wrapper">
+                <label for="duedate">Due Date:</label>
+                <input required type="datetime-local" name="duedate" id="duedate">
+                <span class="error"></span>
+            </div>
+            <div class="input-wrapper">
+                <label for="priority">Priority:</label>
+                <select required name="priority-field" id="priority-field">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+                <span class="error"></span>
+            </div>
+            <div class="input-wrapper">
+                <label for="project-field">Project:</label>
+                <select type="text" name="project-field" id="project-field" required>
+                    <!-- added via JavaScript -->
+                </select>
+                <label for="list-field">List:</label>
+                <!-- here we change disabled to working when the user inputs the project -->
+                <select type="text" name="list-field" id="list-field" disabled>
+                    <!-- added via JavaScript -->
+                </select>
+            </div>
+            <div class="input-wrapper hidden project-input-div">
+                <!-- if selected new on project, show this -->
+                <label for="new-project-field">New Project Name:</label>
+                <input type="text" name="new-project-field" id="new-project-field">
+            </div>
+            <div class="input-wrapper hidden list-input-div">
+                <!-- if selected new on list, show this -->
+                <label for="new-list-field">New List Name:</label>
+                <input type="text" name="new-list-field" id="new-list-field">
+            </div>
+            <div>
+                <button type="submit">Create</button>
+                <button commandfor="new-book" command="close" id="close">Close</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="new-note">
+        <form method="dialog">
+            <div class="input-wrapper">
+                <label for="content">Content:</label>
+                <input required name="content" id="content">
+                <span class="error"></span>
+            </div>
+            <div class="input-wrapper">
+                <label for="project-field">Project:</label>
+                <select type="text" name="project-field" id="project-field" required>
+                    <!-- added via JavaScript -->
+                </select>
+                <label for="list-field">List:</label>
+                <!-- here we change disabled to working when the user inputs the project -->
+                <select type="text" name="list-field" id="list-field" disabled>
+                    <!-- added via JavaScript -->
+                </select>
+            </div>
+            <div class="input-wrapper hidden project-input-div">
+                <!-- if selected new on project, show this -->
+                <label for="new-project-field">New Project Name:</label>
+                <input type="text" name="new-project-field" id="new-project-field">
+            </div>
+            <div class="input-wrapper hidden list-input-div">
+                <!-- if selected new on list, show this -->
+                <label for="new-list-field">New List Name:</label>
+                <input type="text" name="new-list-field" id="new-list-field">
+            </div>
+            <div>
+                <button type="submit">Create</button>
+                <button commandfor="new-book" command="close" id="close">Close</button>
+            </div>
+        </form>
+    </dialog>
     <script src="./script.js"></script>
 </body>
 

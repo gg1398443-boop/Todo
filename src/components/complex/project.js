@@ -31,10 +31,15 @@ const createProject = (title) => {
     }
 
     return Object.assign(
-        { list, display },
+        { list, display, title },
         adder(list),
         remover(list),
     )
 }
+
+export const projects = []
+const default_project = createProject("Home")
+default_project.display(true)
+projects.push(default_project)
 
 export default createProject
